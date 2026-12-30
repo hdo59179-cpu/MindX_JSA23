@@ -1,112 +1,202 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lesson 6</title>
-    <!-- Liên kết css -->
-    <link rel="stylesheet" href="./style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nguyên Hải: Ẩm Thực Cố Đô</title>
+  <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <h2>Local Storage</h2>
-    <p>Ý nghĩa: cho phép lưu dữ liệu trên trình duyệt</p>
-    <p>Lưu ý: local storage chỉ lưu string, nếu muốn lưu object/array => dùng JSON.stringify()</p>
 
-    <!-- Bài 1: Dark mode / Light mode -->
-    <h2>Dark Mode / Light Mode</h2>
-    <button id="themeBtn">Change Theme</button>
-    <br><br>
+  <!-- Thanh điều hướng -->
+  <header class="navbar">
+    <div class="logo">Nguyên Hải <span>| Ẩm Thực Cố Đô</span></div>
+    <nav class="nav-links">
+      <a href="#trang-chu">Trang chủ</a>
+      <a href="#kham-pha">Khám phá món ăn</a>
+      <a href="#bai-viet">Câu chuyện</a>
+      <button type="button" id="cart-btn" class="nav-btn">🛒 Giỏ hàng (<span id="cart-count">0</span>)</button>
+      
+      <!-- Khu vực Tài khoản -->
+      <div id="auth-buttons" class="auth-area">
+        <button type="button" id="open-login-btn" class="btn-outline">Đăng nhập</button>
+        <button type="button" id="open-register-btn" class="btn-gold">Đăng ký</button>
+      </div>
+      <div id="user-panel" class="user-panel hidden">
+        <span>Xin chào, <strong id="user-display-name"></strong></span>
+        <button type="button" id="logout-btn" class="btn-outline-sm">Đăng xuất</button>
+      </div>
+    </nav>
+  </header>
 
-    <!-- Bài 2: Note list -->
-    <h2>Note List</h2>
-    <input type="text" id="noteInput" placeholder="Nhập ghi chú">
-    <button id="addNote">Thêm</button>
-    <!-- container chứa ghi chú -->
-    <ul id="note-list">Danh sách ghi chú</ul>
+  <!-- 1. GIAO DIỆN TRANG CHỦ (HOME) -->
+  <section id="trang-chu" class="hero">
+    <div class="hero-content">
+      <span class="hero-badge">Nguyên Hải • Ẩm Thực Cố Đô</span>
+      <h1>Tinh hoa ẩm thực – Hồn xưa Cố đô</h1>
+      <p>Hành trình khám phá nghệ thuật ẩm thực xứ Huế: Từ yến tiệc cung đình tinh xảo đến hương vị dân gian đậm đà bên dòng Hương Giang.</p>
+      <div class="hero-actions">
+        <a href="#kham-pha" class="btn-gold">Khám phá món ăn</a>
+        <a href="#noi-bat" class="btn-outline">Món ngon nổi bật</a>
+      </div>
+    </div>
+  </section>
 
-    <!-- Bài 3: Form đăng ký - đăng nhập -->
-    <main class="page">
-        <!-- Thông tin người dùng -->
-        <section id="user-panel" class="user-panel card">
-            <div>
-                <h2 class="panel-label">Trạng thái đăng nhập</h2>
-                <h3 id="user-panel-title">Chưa đăng nhập</h3>
-                <div id="user-panel-details" class="panel-details">
-                    Sau khi đăng nhập, thông tin tài khoản sẽ hiển thị ở đây.
-                </div>
-            </div>
-            <button type="button" id="logout-button" class="logout-button">Đăng xuất</button>
-        </section>
+  <!-- Giới thiệu nét đặc trưng của ẩm thực Huế -->
+  <section class="about container">
+    <h2>Nét Đặc Trưng Của Ẩm Thực Huế</h2>
+    <p class="about-lead">Ẩm thực Huế là sự giao thoa hài hòa giữa tính cầu kỳ, thanh tao của chốn hoàng cung và sự mộc mạc, đậm đà của đời sống dân gian.</p>
+    <div class="features-grid">
+      <div class="feature-box">
+        <h3>Ngũ Vị Hài Hòa</h3>
+        <p>Sự cân bằng tinh tế giữa cay, mặn, ngọt, chua, bùi tạo nên bản sắc đậm đà khó quên trong từng món ăn.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Nghệ Thuật Trình Bày</h3>
+        <p>Mỗi món ăn xứ Huế đều được chăm chút tỉ mỉ như một tác phẩm nghệ thuật, ăn bằng mắt trước khi thưởng thức bằng vị giác.</p>
+      </div>
+      <div class="feature-box">
+        <h3>Hơn 1.700 Món Ăn</h3>
+        <p>Chiếm hơn một nửa kho tàng ẩm thực Việt Nam với hàng trăm loại bánh, chè, món nước và đặc sản tiến vua.</p>
+      </div>
+    </div>
+  </section>
 
-        <!-- Form -->
-        <section class="auth-layout">
-            <!-- Register - Đăng ký -->
-            <form action="" id="register-form" class="card" novalidate>
-                <h2>Đăng ký</h2>
+  <!-- Món ăn nổi bật -->
+  <section id="noi-bat" class="section-alt">
+    <div class="container">
+      <h2>Món Ăn Nổi Bật</h2>
+      <p class="section-sub">Những tinh hoa ẩm thực làm nên tên tuổi của vùng đất Cố đô</p>
+      <div id="featured-grid" class="food-grid"></div>
+    </div>
+  </section>
 
-                <label>
-                    Username
-                    <input type="text" id="register-username" name="username" placeholder="Username">
-                </label>
-                <label>
-                    Email
-                    <input type="email" id="register-email" name="email" placeholder="Email">
-                </label>
-                <label>
-                    Số điện thoại
-                    <input type="tel" id="register-phone" name="phone" placeholder="Phone number">
-                </label>
-                <label>
-                    Ngày sinh
-                    <input type="date" id="register-dob" name="dob">
-                </label>
-                <label>
-                    Password
-                    <input type="password" id="register-password" name="password" placeholder="Password">
-                </label>
+  <!-- Món ăn được yêu thích -->
+  <section id="yeu-thich" class="container">
+    <h2>Món Ăn Được Yêu Thích</h2>
+    <p class="section-sub">Danh sách món ngon được thực khách bình chọn nhiều nhất (Nhấn ❤️ để lưu món bạn thích)</p>
+    <div id="favorite-grid" class="food-grid"></div>
+  </section>
 
-                <label>
-                    Confirm password
-                    <input type="password" id="register-confirm-password" name="confirmPassword"
-                        placeholder="Confirm password">
-                </label>
+  <!-- 2. GIAO DIỆN KHÁM PHÁ MÓN ĂN (EXPLORE DISHES) -->
+  <section id="kham-pha" class="section-alt">
+    <div class="container">
+      <h2>Khám Phá Món Ăn Cố Đô</h2>
+      <p class="section-sub">Chọn danh mục hoặc tìm kiếm để thưởng thức hương vị chuẩn Huế</p>
 
-                <label class="checkbox-row">
-                    <input type="checkbox" id="register-agree" name="agree">
-                    I agree to the terms and conditions.
-                </label>
-                <button type="submit">Đăng ký</button>
+      <div class="search-bar-wrap">
+        <input type="text" id="search-input" placeholder="Tìm kiếm tên món ăn (ví dụ: Bún bò, Nem công, Bánh bèo...)">
+      </div>
 
-                <p id="register-message" class="message" aria-live="polite">Vui lòng nhập thông tin</p>
-            </form>
+      <div class="filter-buttons">
+        <button type="button" class="filter-btn active" data-category="all">Tất cả</button>
+        <button type="button" class="filter-btn" data-category="cung-dinh">Món ăn cung đình</button>
+        <button type="button" class="filter-btn" data-category="dan-gian">Món ăn dân gian</button>
+        <button type="button" class="filter-btn" data-category="banh-hue">Bánh Huế</button>
+        <button type="button" class="filter-btn" data-category="mon-nuoc">Món nước</button>
+        <button type="button" class="filter-btn" data-category="che-hue">Chè Huế</button>
+        <button type="button" class="filter-btn" data-category="dac-san">Đặc sản Huế</button>
+      </div>
 
-            <!-- Login - Đăng nhập -->
-            <form id="login-form" class="card" novalidate>
-                <h2>Đăng nhập</h2>
+      <div id="explore-grid" class="food-grid"></div>
+    </div>
+  </section>
 
-                <label>
-                    Email
-                    <input type="email" id="login-email" name="email" placeholder="Email">
-                </label>
+  <!-- Các bài viết và câu chuyện ẩm thực -->
+  <section id="bai-viet" class="container">
+    <h2>Bài Viết & Câu Chuyện Ẩm Thực</h2>
+    <p class="section-sub">Lắng nghe những giai thoại lịch sử và văn hóa đằng sau từng món ngon xứ Huế</p>
+    <div id="stories-grid" class="stories-grid"></div>
+  </section>
 
-                <label>
-                    Password
-                    <input type="password" id="login-password" name="password" placeholder="Password">
-                </label>
+  <!-- Modal Chi tiết món ăn -->
+  <div id="food-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" data-target="food-modal">&times;</span>
+      <img id="modal-img" src="" alt="Hình món ăn" class="modal-food-img">
+      <h3 id="modal-title"></h3>
+      <span id="modal-tag" class="tag"></span>
+      <p id="modal-desc" style="margin-top: 10px;"></p>
+      <div class="modal-info">
+        <p><strong>Giá bán:</strong> <span id="modal-price"></span></p>
+        <p><strong>Địa chỉ thưởng thức tại Huế:</strong> <span id="modal-address"></span></p>
+      </div>
+      <button type="button" id="modal-add-cart" class="btn-purple full-width" style="margin-top: 15px;">+ Thêm vào giỏ hàng</button>
+    </div>
+  </div>
 
-                <button type="submit">Đăng nhập</button>
+  <!-- Modal Đọc bài viết / Câu chuyện -->
+  <div id="story-modal" class="modal">
+    <div class="modal-content modal-lg">
+      <span class="close-modal" data-target="story-modal">&times;</span>
+      <img id="story-modal-img" src="" alt="Hình minh họa" class="modal-food-img">
+      <span id="story-modal-date" class="tag"></span>
+      <h3 id="story-modal-title" style="margin-top: 8px;"></h3>
+      <p id="story-modal-body" style="white-space: pre-line; line-height: 1.8; color: #444; margin-top: 12px;"></p>
+    </div>
+  </div>
 
-                <p id="login-message" class="message" aria-live="polite">Vui lòng nhập thông tin</p>
-            </form>
-        </section>
-        </section>
-    </main>
-    
-    <!-- Liên kết js -->
-    <script src="./script.js"></script>
-    <script src="./auth.js"></script>
+  <!-- Modal Đăng nhập -->
+  <div id="login-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" data-target="login-modal">&times;</span>
+      <h3>Đăng Nhập</h3>
+      <form id="login-form" class="auth-form">
+        <label>Email</label>
+        <input type="email" id="login-email" required placeholder="Nhập email của bạn">
+        <label>Mật khẩu</label>
+        <input type="password" id="login-password" required placeholder="Nhập mật khẩu">
+        <p id="login-error" class="error-msg"></p>
+        <button type="submit" class="btn-purple full-width">Đăng nhập</button>
+      </form>
+      <p class="switch-auth">Chưa có tài khoản? <a href="#" id="switch-to-register">Đăng ký ngay</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Đăng ký -->
+  <div id="register-modal" class="modal">
+    <div class="modal-content">
+      <span class="close-modal" data-target="register-modal">&times;</span>
+      <h3>Đăng Ký Tài Khoản</h3>
+      <form id="register-form" class="auth-form">
+        <label>Tên người dùng</label>
+        <input type="text" id="reg-fullname" required placeholder="Họ và tên">
+        <label>Email</label>
+        <input type="email" id="reg-email" required placeholder="Nhập email của bạn">
+        <label>Mật khẩu</label>
+        <input type="password" id="reg-password" required placeholder="Tối thiểu 4 ký tự">
+        <p id="reg-error" class="error-msg"></p>
+        <button type="submit" class="btn-purple full-width">Tạo tài khoản</button>
+      </form>
+      <p class="switch-auth">Đã có tài khoản? <a href="#" id="switch-to-login">Đăng nhập</a></p>
+    </div>
+  </div>
+
+  <!-- Modal Giỏ hàng & Đặt hàng -->
+  <div id="cart-modal" class="modal">
+    <div class="modal-content modal-lg">
+      <span class="close-modal" data-target="cart-modal">&times;</span>
+      <h3>Giỏ Hàng & Đặt Món</h3>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="cart-summary">
+        <h4>Tổng thanh toán: <span id="cart-total">0đ</span></h4>
+      </div>
+      <form id="checkout-form" class="checkout-form">
+        <h4>Thông tin giao hàng</h4>
+        <input type="text" id="order-name" required placeholder="Họ tên người nhận">
+        <input type="tel" id="order-phone" required placeholder="Số điện thoại liên hệ">
+        <input type="text" id="order-address" required placeholder="Địa chỉ giao hàng chi tiết">
+        <textarea id="order-note" rows="2" placeholder="Ghi chú món ăn (ví dụ: ít cay, không hành...)"></textarea>
+        <button type="submit" class="btn-gold full-width">Xác nhận đặt hàng</button>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong>Nguyên Hải: Ẩm thực cố đô</strong> — Tinh hoa ẩm thực – Hồn xưa Cố đô.</p>
+    <p style="font-size: 0.88rem; opacity: 0.85; margin-top: 6px;">&copy; 2026 Bảo tồn & lan tỏa giá trị văn hóa ẩm thực Huế.</p>
+  </footer>
+
+  <script src="script.js"></script>
 </body>
-
 </html>
